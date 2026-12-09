@@ -17,10 +17,10 @@ export async function api(req:Request,uri?:string,env:MockEnvironment & StaffSet
  const url=new URL(req.url);const path=url.pathname.replace(/^\/api\//,'');const method=req.method;
  const origin=req.headers.get('origin');
  if(!['GET','HEAD','OPTIONS'].includes(method)&&(req.headers.get('sec-fetch-site')==='cross-site'||(origin!==null&&origin!==url.origin)))return json({error:'Cross-origin mutation not permitted'},403);
+ if(path==='auth/config' && method==='GET')return json({demo:env.MOCK_LOGIN_BYPASS==='true',mockMode:[env.MOCK_STRIPE,env.MOCK_DOCUSIGN,env.MOCK_NOTIFICATIONS].every(value=>value==='true')});
  try{return await withMongo(uri,async db=>{
  const schools=db.collection('schools'), students=db.collection('registrations');
  if(path==='health' && method==='GET'){await db.command({ping:1});return json({status:'ready',database:'MongoDB',providers:'simulated'})}
- if(path==='auth/config' && method==='GET')return json({demo:env.MOCK_LOGIN_BYPASS==='true'});
  if(path==='auth/login' && method==='POST')return json(await staffLogin(db,req,env));
  if(path==='workspace' && method==='POST'){if(env.MOCK_LOGIN_BYPASS!=='true')fail(403,'Demo access disabled');return json(await demoSchools(db),201)}
  const token=req.headers.get('authorization')?.match(/^Bearer ([\w-]{72})$/)?.[1];
