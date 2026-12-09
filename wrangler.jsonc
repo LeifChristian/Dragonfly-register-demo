@@ -1,0 +1,1 @@
+{"name":"athletics-desk-sandbox","main":"worker.ts","compatibility_date":"2026-01-01","compatibility_flags":["nodejs_compat"],"workers_dev":true,"vars":{"MOCK_LOGIN_BYPASS":"true","MOCK_STRIPE":"true","MOCK_DOCUSIGN":"true","MOCK_NOTIFICATIONS":"true"},"assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":["/api/*"]}}

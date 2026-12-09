@@ -1,0 +1,8 @@
+import {it as test} from 'mocha';import assert from 'node:assert/strict';import {MongoClient} from 'mongodb';import {MongoMemoryServer} from 'mongodb-memory-server';import {completionJobs,dispatch} from '../outbox.ts';import {provider,intents,stripeInput} from '../providers.ts';import {requireMock} from '../mock-config.ts';
+test('same intent key replays, changed parameters conflict, and delivery resumes after lost acknowledgement',async()=>{
+ const mongo=await MongoMemoryServer.create();const client=await new MongoClient(mongo.getUri()).connect();try{
+ const db=client.db(),jobs=completionJobs('demo');const row={_id:'demo',version:0,amount:7500,currency:'usd',signed:true,payment:'unpaid',outbox:jobs};await db.collection('registrations').insertOne(row);
+ const make=(body:string)=>provider(db,{_id:'demo'},intents,'POST',body,'fee-1');const body=stripeInput(row).toString();const results=await Promise.all([make(body),make(body)]);assert.deepEqual(results[0],results[1]);await assert.rejects(make(body.replace('7500','100')),{status:409});
+ await db.collection('mock_deliveries').insertOne({_id:jobs[0].id,MessageId:'already-accepted'});assert.equal((await dispatch(db,{})).delivered,4);assert.equal((await dispatch(db,{})).delivered,0);assert.equal(await db.collection('mock_deliveries').countDocuments(),4);const recovered=await db.collection('registrations').findOne({_id:'demo'});assert.equal(recovered.outbox[0].messageId,'already-accepted');assert.equal(recovered.notices.length,4);assert.throws(()=>requireMock({MOCK_STRIPE:'false'},'MOCK_STRIPE'),{status:503});
+ }finally{await client.close();await mongo.stop()}
+});

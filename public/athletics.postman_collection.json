@@ -1,0 +1,596 @@
+{
+  "info": {
+    "name": "DragonFly Athletics | independent sandbox",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4173"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "staffToken",
+      "value": ""
+    },
+    {
+      "key": "invite",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Readiness",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create staff workspace",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/workspace"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invite athlete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/invites",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"athlete\": \"Avery Brooks\",\n  \"parentName\": \"Morgan Brooks\",\n  \"team\": \"Soccer\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List registrations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accept invitation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accept",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invite\": \"{{invite}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registration detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit form",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/form",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"grade\": \"10\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simulate DocuSign completion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/sign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"signer\": \"Morgan Brooks\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create mock PaymentIntent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/intent"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simulate Stripe success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/confirm"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simulate available funds",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/settle"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/complete"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Revoke outstanding invitation",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{id}}/revoke"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const data = pm.response.json(); for (const key of ['token','invite','id']) if(data[key]) pm.collectionVariables.set(key,data[key]); if(data.school) pm.collectionVariables.set('staffToken', data.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mock provider contracts (parent session)",
+      "item": [
+        {
+          "name": "Create or replay envelope",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/mock/docusign/restapi/v2.1/accounts/sandbox/envelopes",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"sent\",\n  \"transactionId\": \"{{id}}\",\n  \"templateId\": \"27ba5aac-371b-44f4-9d37-2a105d2f5933\",\n  \"templateRoles\": [\n    {\n      \"name\": \"Demo Parent\",\n      \"email\": \"parent@example.invalid\",\n      \"roleName\": \"Parent\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Read envelope status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mock/docusign/restapi/v2.1/accounts/sandbox/envelopes/{{id}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Create or replay intent",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/mock/stripe/v1/payment_intents",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{id}}:intent"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "amount",
+                  "value": "7500"
+                },
+                {
+                  "key": "currency",
+                  "value": "usd"
+                },
+                {
+                  "key": "metadata[registration_id]",
+                  "value": "{{id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm test Visa",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/mock/stripe/v1/payment_intents/pi_demo_{{id}}/confirm",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{id}}:confirm"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "payment_method",
+                  "value": "pm_card_visa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Read current intent",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mock/stripe/v1/payment_intents/pi_demo_{{id}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Read charge",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mock/stripe/v1/charges/ch_demo_{{id}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Read balance availability",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mock/stripe/v1/balance_transactions/txn_demo_{{id}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retry pending mock SNS deliveries (staff)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/outbox/dispatch",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staffToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Configured staff login (private variables)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{staffEmail}}\",\"password\":\"{{staffPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200){const data=pm.response.json();pm.collectionVariables.set('staffToken',data.token);pm.collectionVariables.set('token',data.token)}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

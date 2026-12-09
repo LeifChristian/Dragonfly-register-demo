@@ -1,0 +1,4 @@
+import {defineConfig} from '@playwright/test';
+function delay(name:string,fallback:number){const value=Number(process.env[name]??fallback);if(!Number.isInteger(value)||value<0||value>10000)throw Error(`${name} must be an integer from 0 to 10000 ms`);return value}
+const watch=process.env.PW_WATCH==='1';const slowMo=delay('PW_STEP_MS',watch?650:0);const hold=delay('PW_HOLD_MS',watch?2000:0);process.env.PW_HOLD_MS=String(hold);
+export default defineConfig({timeout:30000+slowMo*100+hold*10,testDir:'./browser',workers:1,retries:0,use:{headless:!watch,launchOptions:{slowMo},baseURL:'http://127.0.0.1:42831',trace:'retain-on-failure'},webServer:{command:'node test/browser-server.ts',cwd:new URL('../',import.meta.url).pathname,url:'http://127.0.0.1:42831/api/health',reuseExistingServer:false,timeout:120000,gracefulShutdown:{signal:'SIGTERM',timeout:5000}},reporter:'list'});

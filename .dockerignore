@@ -1,0 +1,10 @@
+.git
+coverage
+test-results
+node_modules
+dist
+.local
+.wrangler
+.env*
+.dev.vars*
+*.zip

@@ -1,0 +1,20 @@
+services:
+  desk:
+    build: .
+    ports: ["127.0.0.1:4173:4173"]
+    environment:
+      MOCK_LOGIN_BYPASS: "true"
+      MONGODB_URI: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+  mongo:
+    image: mongo:8
+    volumes: ["athletes:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  athletes:
