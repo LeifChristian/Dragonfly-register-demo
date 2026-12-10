@@ -40,26 +40,9 @@ For a focused run, use `npx mocha --timeout 30000 test/http.test.ts` (or another
 
 ## Walkthrough and flowchart
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
-flowchart TD
-    Workspace["Create workspace"] --> Invite["Invite athlete"]
-    Invite -->|Revoke| Revoked["Invite revoked"]
-    Invite -->|Accept once| Form["Submit grade"]
-    Form --> Sign["Sign mock form"]
-    Sign --> Intent["Create or reuse<br/>$75 mock intent"]
-    Intent --> Paid["Payment confirmed<br/>Not registered yet"]
-    Paid --> Settled["Settle mock funds"]
-    Settled --> Gate{"Signed and<br/>settled?"}
-    Gate -->|No| Pending["Still in progress"]
-    Gate -->|Yes| Registered["Register athlete<br/>Queue four notices"]
-    Registered --> Notices["Simulate delivery<br/>Retry safely"]
+![Registration workflow: invite, sign, pay, settle, register and deliver simulated notifications](docs/diagrams/registration.svg)
 
-    classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;
-    classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f;
-    class Registered,Notices complete;
-    class Paid,Pending pending;
-```
+[Open the full-size chart](docs/diagrams/registration.svg). Payment confirmation alone does not register an athlete: both signing and settlement must be complete.
 
 Use **Create staff workspace**, enter a fictional name and pick a team. Send the generated invite link or use **Accept as parent**. Complete the form, signing, intent, confirmation, and settlement in order. Refreshing/reopening in the same browser resumes the current desk. Return to staff to see roster status. Invites expire after 24 hours. Tokens are browser-local bearer capabilities scoped to the staff workspace or one parent's registration. They are not production identity management. Clearing browser storage loses access; account recovery, password login and phone MFA are not implemented. A staff member acting as parent is a demo shortcut.
 

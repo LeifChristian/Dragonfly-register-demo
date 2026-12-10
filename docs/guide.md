@@ -10,30 +10,8 @@ Use fictional names only. No account at Stripe, DocuSign, or AWS is needed. No l
 
 ## Flowchart
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
-flowchart TD
-    Invite["Staff sends invite"] --> Accept["Parent accepts<br/>Submits form"]
-    Accept --> Review["Review form"]
-    Review --> Sign["Adopt signature<br/>Finish signing"]
-    Sign --> Intent["Create or replay<br/>Mock payment intent"]
-    Intent --> Pay["Confirm test payment"]
-    Pay --> Pending["Paid<br/>Awaiting settlement"]
-    Pending --> Settle["Settle mock funds"]
-    Settle --> Gate{"Signed and<br/>settled?"}
-    Gate -->|No| Wait["Still in progress"]
-    Wait --> Gate
-    Gate -->|Yes| Commit["One database write<br/>Register + four jobs"]
-    Commit --> Deliver["Mock SNS accepts<br/>Unique delivery ID"]
-    Deliver --> Ack{"Receipt saved?"}
-    Ack -->|Yes| Receipts["Parent and staff<br/>Email + text receipts"]
-    Ack -->|No| Retry["Retry same ID"]
-    Retry --> Deliver
+![Registration and delivery workflow with settlement checks and notification retries](diagrams/registration.svg)
 
-    classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;
-    classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f;
-    class Commit,Receipts complete;
-    class Pending,Wait,Retry pending;
-```
+[Open the full-size chart](diagrams/registration.svg). Each retry uses the same delivery ID; a saved receipt confirms simulated delivery.
 
 **API walkthrough:** Download the Postman collection from the desk. Set `baseUrl` to the sandbox origin; run the staff and parent workflow in order. The provider examples use the parent token. After completion, use the saved staff token for `POST /api/outbox/dispatch` to retry pending notifications for that school. A replay does not create a second simulated delivery. The server's `MOCK_STRIPE`, `MOCK_DOCUSIGN`, and `MOCK_NOTIFICATIONS` settings are not browser controls. Disabling a provider blocks it; disabling delivery leaves jobs pending. The mock services implement only the API subset used by this demo.
