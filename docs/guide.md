@@ -10,30 +10,29 @@ Use fictional names only. No account at Stripe, DocuSign, or AWS is needed. No l
 
 ## Flowchart
 
-```text
-Staff invite (student + parent) -> Parent accepts and submits form
-                                           |
-                                           v
-                         Review form -> Adopt signature -> Finish
-                                           |
-                                           v
-                     Create PaymentIntent -> Confirm test payment
-                        same key + values: replay original response
-                                           |
-                                           v
-                           Paid, awaiting funds availability
-                                           |
-                                           v
-                   Signed + settled: ONE atomic MongoDB write
-                       Registered + 4 pending outbox jobs
-                                           |
-                                           v
-                      Mock SNS accepts each unique delivery ID
-                          |                         |
-                    Acknowledge in DB         Interrupted? Retry
-                          |                   with the same ID
-                          v
-                    Email + text receipts for parent and admin
+```mermaid
+flowchart TD
+    Invite["Staff invites student and parent"] --> Accept["Parent accepts invitation and submits form"]
+    Accept --> Review["Review participation form"]
+    Review --> Sign["Adopt signature and finish signing"]
+    Sign --> Intent["Create or replay mock PaymentIntent"]
+    Intent --> Pay["Confirm test payment"]
+    Pay --> Pending["Paid — awaiting funds availability"]
+    Pending --> Settle["Simulate settlement"]
+    Settle --> Gate{"Signed and settled?"}
+    Gate -->|No| Wait["Keep registration in progress"]
+    Wait --> Gate
+    Gate -->|Yes| Commit["Atomic MongoDB write: registered + 4 pending outbox jobs"]
+    Commit --> Deliver["Mock SNS accepts each unique delivery ID"]
+    Deliver --> Ack{"Acknowledgement saved?"}
+    Ack -->|Yes| Receipts["Simulated email and text receipts for parent and staff"]
+    Ack -->|No| Retry["Retry with the same delivery ID"]
+    Retry --> Deliver
+
+    classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;
+    classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f;
+    class Commit,Receipts complete;
+    class Pending,Wait,Retry pending;
 ```
 
 **API walkthrough:** Download the Postman collection from the desk. Set `baseUrl` to the sandbox origin; run the staff and parent workflow in order. The provider examples use the parent token. After completion, use the saved staff token for `POST /api/outbox/dispatch` to retry pending notifications for that school. A replay does not create a second simulated delivery. The server's `MOCK_STRIPE`, `MOCK_DOCUSIGN`, and `MOCK_NOTIFICATIONS` settings are not browser controls. Disabling a provider blocks it; disabling delivery leaves jobs pending. The mock services implement only the API subset used by this demo.

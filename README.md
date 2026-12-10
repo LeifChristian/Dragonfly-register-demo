@@ -40,23 +40,24 @@ For a focused run, use `npx mocha --timeout 30000 test/http.test.ts` (or another
 
 ## Walkthrough and flowchart
 
-```text
-School staff creates a private sandbox workspace
-  |
-  +-- Creates athlete/team invitation (or revokes it before acceptance)
-       |
-       +-- Parent opens link, accepts once, and submits grade
-            |
-            +-- Mock DocuSign records completion for this athlete
-                 |
-                 +-- Create or reuse the $75 USD mock PaymentIntent
-                      |
-                      +-- Simulate payment success -> paid, NOT registered
-                           |
-                           +-- Simulate funds available -> settled
-                                |
-                                +-- Signed AND settled? Register athlete,
-                                    record parent and staff notices atomically
+```mermaid
+flowchart TD
+    Workspace["Staff creates a private sandbox workspace"] --> Invite["Create athlete and team invitation"]
+    Invite -->|Revoke before acceptance| Revoked["Invitation revoked"]
+    Invite -->|Accept once| Form["Parent submits grade"]
+    Form --> Sign["Mock DocuSign records completed signing"]
+    Sign --> Intent["Create or reuse the $75 USD mock PaymentIntent"]
+    Intent --> Paid["Simulate payment success: paid, not registered"]
+    Paid --> Settled["Simulate funds available: settled"]
+    Settled --> Gate{"Signed and settled?"}
+    Gate -->|No| Pending["Registration remains in progress"]
+    Gate -->|Yes| Registered["Atomic write: register athlete and queue parent/staff notices"]
+    Registered --> Notices["Deliver simulated notifications with idempotent retries"]
+
+    classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;
+    classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f;
+    class Registered,Notices complete;
+    class Paid,Pending pending;
 ```
 
 Use **Create staff workspace**, enter a fictional name and pick a team. Send the generated invite link or use **Accept as parent**. Complete the form, signing, intent, confirmation, and settlement in order. Refreshing/reopening in the same browser resumes the current desk. Return to staff to see roster status. Invites expire after 24 hours. Tokens are browser-local bearer capabilities scoped to the staff workspace or one parent's registration. They are not production identity management. Clearing browser storage loses access; account recovery, password login and phone MFA are not implemented. A staff member acting as parent is a demo shortcut.
