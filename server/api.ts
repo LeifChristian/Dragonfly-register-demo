@@ -1,10 +1,10 @@
 import {z} from 'zod';
-import {demoSchools,staffLogin,type StaffSettings} from './staff.ts';
-import {provider,envelopes,intents,stripeInput,envelopeInput} from './providers.ts';
-import {completionJobs,dispatch} from './outbox.ts';
-import {requireMock,type MockEnvironment} from './mock-config.ts';
-import {withMongo} from './store.ts';
-import {advance,registered} from './finance.ts';
+import {demoSchools,staffLogin,type StaffSettings} from './auth/staff.ts';
+import {provider,envelopes,intents,stripeInput,envelopeInput} from './providers/mock-providers.ts';
+import {completionJobs,dispatch} from './services/outbox.ts';
+import {requireMock,type MockEnvironment} from './config/mock-config.ts';
+import {withMongo} from './db/store.ts';
+import {advance,registered} from './domain/finance.ts';
 const teams=['Track & field','Basketball','Soccer','Volleyball'] as const;
 const athlete=z.object({athlete:z.string().trim().min(1).max(60),parentName:z.string().trim().min(1).max(80),team:z.enum(teams)}).strict();
 const draft=z.object({grade:z.enum(['9','10','11','12'])}).strict();

@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {FileText,PenLine,Check,X} from 'lucide-react';
-import './signing.css';
+import '../styles/signing.css';
 type Props={athlete:string;team:string;grade:string;close:()=>void;finish:(name:string)=>Promise<void>};
 export function SigningRoom({athlete,team,grade,close,finish}:Props){
  const dialog=useRef<HTMLDialogElement>(null);const [step,setStep]=useState<'review'|'adopt'|'ready'|'done'>('review');const [name,setName]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');

@@ -13,7 +13,7 @@ describe('Express over loopback HTTP with disposable MongoDB',()=>{
  async function family(owner:string){const invite=await body('invites','POST',owner,{athlete:'Demo Student',parentName:'Demo Parent',team:'Soccer'},201);const session=await body('accept','POST','',{invite:invite.invite},200);return {id:invite.id,token:session.token}}
  before(async()=>{
   mongo=await MongoMemoryServer.create();client=await new MongoClient(mongo.getUri()).connect();
-  server=spawn(process.execPath,['server.ts'],{cwd:new URL('../',import.meta.url),env:{...process.env,HOST:'127.0.0.1',PORT:'0',MOCK_LOGIN_BYPASS:'true',MONGODB_URI:mongo.getUri(),MOCK_STRIPE:'false',MOCK_DOCUSIGN:'false',MOCK_NOTIFICATIONS:'false'},stdio:['ignore','pipe','pipe']});
+  server=spawn(process.execPath,['server/index.ts'],{cwd:new URL('../',import.meta.url),env:{...process.env,HOST:'127.0.0.1',PORT:'0',MOCK_LOGIN_BYPASS:'true',MONGODB_URI:mongo.getUri(),MOCK_STRIPE:'false',MOCK_DOCUSIGN:'false',MOCK_NOTIFICATIONS:'false'},stdio:['ignore','pipe','pipe']});
   const port=await new Promise<number>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('HTTP fixture startup timeout')),10000);server.once('exit',()=>{clearTimeout(timer);reject(Error('HTTP fixture exited'))});server.stdout!.on('data',chunk=>{const match=/listening on port (\d+)/.exec(String(chunk));if(match){clearTimeout(timer);resolve(Number(match[1]))}})});base=`http://127.0.0.1:${port}`;
   staff=(await body('workspace','POST','',undefined,201)).token;otherStaff=(await body('workspace','POST','',undefined,201)).token;({id,token:parent}=await family(staff));({id:otherId,token:otherParent}=await family(otherStaff));
  });

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createServer,type ViteDevServer} from 'vite';
-import {advance,registered,type FeeStatus} from '../finance.ts';
-import {requireMock} from '../mock-config.ts';
-import {completionJobs} from '../outbox.ts';
+import {advance,registered,type FeeStatus} from '../server/domain/finance.ts';
+import {requireMock} from '../server/config/mock-config.ts';
+import {completionJobs} from '../server/services/outbox.ts';
 
 describe('Finance, provider configuration and delivery identity',()=>{
  const states:FeeStatus[]=['unpaid','processing','failed','paid','settled'];
@@ -25,11 +25,11 @@ describe('Finance, provider configuration and delivery identity',()=>{
 
 describe('React rendering: untrusted registration labels',()=>{
  let vite:ViteDevServer;
- before(async()=>{vite=await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true,include:[]}})});
+ before(async()=>{vite=await createServer({root:'client',server:{middlewareMode:true},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true,include:[]}})});
  after(async()=>{await vite?.close()});
  const marker='<mark>Demo & Sample</mark>';
  for(const component of ['SigningRoom','Checkout'])it(`${component} escapes markup as text`,async()=>{
-  const module=await vite.ssrLoadModule(`/${component}.tsx`);const row={_id:'one',athlete:marker,parentName:marker,team:'Soccer',grade:'10',currency:'usd',amount:7500};
+  const module=await vite.ssrLoadModule(`/src/components/${component}.tsx`);const row={_id:'one',athlete:marker,parentName:marker,team:'Soccer',grade:'10',currency:'usd',amount:7500};
   const html=renderToStaticMarkup(createElement(module[component],component==='Checkout'?{row,token:'test',close(){},refresh:async()=>{}}:{...row,close(){},finish:async()=>{}}));
   assert.ok(html.includes('&lt;mark&gt;Demo &amp; Sample&lt;/mark&gt;'));assert.ok(!html.includes('<mark>'));
  });

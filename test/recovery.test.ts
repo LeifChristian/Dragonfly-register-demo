@@ -1,4 +1,4 @@
-import {it as test} from 'mocha';import assert from 'node:assert/strict';import {MongoClient} from 'mongodb';import {MongoMemoryServer} from 'mongodb-memory-server';import {completionJobs,dispatch} from '../outbox.ts';import {provider,intents,stripeInput} from '../providers.ts';import {requireMock} from '../mock-config.ts';
+import {it as test} from 'mocha';import assert from 'node:assert/strict';import {MongoClient} from 'mongodb';import {MongoMemoryServer} from 'mongodb-memory-server';import {completionJobs,dispatch} from '../server/services/outbox.ts';import {provider,intents,stripeInput} from '../server/providers/mock-providers.ts';import {requireMock} from '../server/config/mock-config.ts';
 test('same intent key replays, changed parameters conflict, and delivery resumes after lost acknowledgement',async()=>{
  const mongo=await MongoMemoryServer.create();const client=await new MongoClient(mongo.getUri()).connect();try{
  const db=client.db(),jobs=completionJobs('demo');const row={_id:'demo',version:0,amount:7500,currency:'usd',signed:true,payment:'unpaid',outbox:jobs};await db.collection('registrations').insertOne(row);

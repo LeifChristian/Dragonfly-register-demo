@@ -1,4 +1,4 @@
-import {describe,it,before,after} from 'mocha';import assert from 'node:assert/strict';import {MongoMemoryServer} from 'mongodb-memory-server';import {api} from '../api.ts';import worker from '../worker.ts';import {envelopeInput,envelopes,intents} from '../providers.ts';
+import {describe,it,before,after} from 'mocha';import assert from 'node:assert/strict';import {MongoMemoryServer} from 'mongodb-memory-server';import {api} from '../server/api.ts';import worker from '../server/worker.ts';import {envelopeInput,envelopes,intents} from '../server/providers/mock-providers.ts';
 describe('Worker routing and scoped provider wire contracts',()=>{
  let mongo:MongoMemoryServer,staff:string,parent:string,id:string;const env={MOCK_STRIPE:'true',MOCK_DOCUSIGN:'true',MOCK_NOTIFICATIONS:'true',MOCK_LOGIN_BYPASS:'true'};
  const send=(path:string,method='GET',body?:string,key?:string,token=parent,flags=env)=>api(new Request('http://loop/api/'+path,{method,body,headers:{Authorization:'Bearer '+token,...(key?{'Idempotency-Key':key}:{})}}),mongo.getUri(),flags);

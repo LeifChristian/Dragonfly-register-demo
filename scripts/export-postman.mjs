@@ -1,6 +1,6 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {collection} from './contract.ts';
-import {envelopeInput} from './providers.ts';
+import {collection} from '../shared/contract.ts';
+import {envelopeInput} from '../server/providers/mock-providers.ts';
 const prefix='{{baseUrl}}/api/mock/';
 const token={key:'Authorization',value:'Bearer {{token}}'};
 const stripe='stripe/v1/payment_intents';
@@ -21,4 +21,4 @@ collection.item.push({name:'Mock provider contracts (parent session)',item:[
 ]});
 collection.item.push({name:'Retry pending mock SNS deliveries (staff)',request:{method:'POST',url:'{{baseUrl}}/api/outbox/dispatch',header:[{key:'Authorization',value:'Bearer {{staffToken}}'}]}});
 collection.item.push({name:'Configured staff login (private variables)',request:{method:'POST',url:'{{baseUrl}}/api/auth/login',header:[{key:'Content-Type',value:'application/json'}],body:{mode:'raw',raw:JSON.stringify({email:'{{staffEmail}}',password:'{{staffPassword}}'})}},event:[{listen:'test',script:{exec:["if(pm.response.code===200){const data=pm.response.json();pm.collectionVariables.set('staffToken',data.token);pm.collectionVariables.set('token',data.token)}"]}}]});
-mkdirSync('public',{recursive:true});writeFileSync('public/athletics.postman_collection.json',JSON.stringify(collection,null,2)+'\n');
+mkdirSync('client/public',{recursive:true});writeFileSync('client/public/athletics.postman_collection.json',JSON.stringify(collection,null,2)+'\n');

@@ -4,7 +4,7 @@ COPY package*.json ./
 ENV MONGOMS_DISABLE_POSTINSTALL=1
 RUN npm ci
 COPY . .
-RUN node export.mjs && npm run build && npm prune --omit=dev
+RUN npm run build && npm prune --omit=dev
 FROM node:22-bookworm-slim
 WORKDIR /app
 ENV HOST=0.0.0.0 PORT=4173 NODE_ENV=production

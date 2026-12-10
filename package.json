@@ -7,8 +7,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "start": "node --experimental-strip-types server.ts",
-    "build": "vite build",
+    "start": "node --experimental-strip-types server/index.ts",
+    "build": "node scripts/export-postman.mjs && vite build --config vite.config.ts",
     "test": "mocha --timeout 30000 \"test/*.test.ts\"",
     "coverage": "node test/coverage.mjs",
     "walkthrough": "PW_WATCH=1 playwright test --config test/playwright.config.ts --grep two-browser",
