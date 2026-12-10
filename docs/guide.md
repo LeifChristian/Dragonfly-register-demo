@@ -11,22 +11,23 @@ Use fictional names only. No account at Stripe, DocuSign, or AWS is needed. No l
 ## Flowchart
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    Invite["Staff invites student and parent"] --> Accept["Parent accepts invitation and submits form"]
-    Accept --> Review["Review participation form"]
-    Review --> Sign["Adopt signature and finish signing"]
-    Sign --> Intent["Create or replay mock PaymentIntent"]
+    Invite["Staff sends invite"] --> Accept["Parent accepts<br/>Submits form"]
+    Accept --> Review["Review form"]
+    Review --> Sign["Adopt signature<br/>Finish signing"]
+    Sign --> Intent["Create or replay<br/>Mock payment intent"]
     Intent --> Pay["Confirm test payment"]
-    Pay --> Pending["Paid — awaiting funds availability"]
-    Pending --> Settle["Simulate settlement"]
-    Settle --> Gate{"Signed and settled?"}
-    Gate -->|No| Wait["Keep registration in progress"]
+    Pay --> Pending["Paid<br/>Awaiting settlement"]
+    Pending --> Settle["Settle mock funds"]
+    Settle --> Gate{"Signed and<br/>settled?"}
+    Gate -->|No| Wait["Still in progress"]
     Wait --> Gate
-    Gate -->|Yes| Commit["Atomic MongoDB write: registered + 4 pending outbox jobs"]
-    Commit --> Deliver["Mock SNS accepts each unique delivery ID"]
-    Deliver --> Ack{"Acknowledgement saved?"}
-    Ack -->|Yes| Receipts["Simulated email and text receipts for parent and staff"]
-    Ack -->|No| Retry["Retry with the same delivery ID"]
+    Gate -->|Yes| Commit["One database write<br/>Register + four jobs"]
+    Commit --> Deliver["Mock SNS accepts<br/>Unique delivery ID"]
+    Deliver --> Ack{"Receipt saved?"}
+    Ack -->|Yes| Receipts["Parent and staff<br/>Email + text receipts"]
+    Ack -->|No| Retry["Retry same ID"]
     Retry --> Deliver
 
     classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;

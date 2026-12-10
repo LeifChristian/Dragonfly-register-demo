@@ -41,18 +41,19 @@ For a focused run, use `npx mocha --timeout 30000 test/http.test.ts` (or another
 ## Walkthrough and flowchart
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    Workspace["Staff creates a private sandbox workspace"] --> Invite["Create athlete and team invitation"]
-    Invite -->|Revoke before acceptance| Revoked["Invitation revoked"]
-    Invite -->|Accept once| Form["Parent submits grade"]
-    Form --> Sign["Mock DocuSign records completed signing"]
-    Sign --> Intent["Create or reuse the $75 USD mock PaymentIntent"]
-    Intent --> Paid["Simulate payment success: paid, not registered"]
-    Paid --> Settled["Simulate funds available: settled"]
-    Settled --> Gate{"Signed and settled?"}
-    Gate -->|No| Pending["Registration remains in progress"]
-    Gate -->|Yes| Registered["Atomic write: register athlete and queue parent/staff notices"]
-    Registered --> Notices["Deliver simulated notifications with idempotent retries"]
+    Workspace["Create workspace"] --> Invite["Invite athlete"]
+    Invite -->|Revoke| Revoked["Invite revoked"]
+    Invite -->|Accept once| Form["Submit grade"]
+    Form --> Sign["Sign mock form"]
+    Sign --> Intent["Create or reuse<br/>$75 mock intent"]
+    Intent --> Paid["Payment confirmed<br/>Not registered yet"]
+    Paid --> Settled["Settle mock funds"]
+    Settled --> Gate{"Signed and<br/>settled?"}
+    Gate -->|No| Pending["Still in progress"]
+    Gate -->|Yes| Registered["Register athlete<br/>Queue four notices"]
+    Registered --> Notices["Simulate delivery<br/>Retry safely"]
 
     classDef complete fill:#dcfce7,stroke:#15803d,color:#14532d;
     classDef pending fill:#fef3c7,stroke:#b45309,color:#78350f;
