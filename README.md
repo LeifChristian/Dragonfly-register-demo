@@ -40,7 +40,7 @@ For a focused run, use `npx mocha --timeout 30000 test/http.test.ts` (or another
 
 ## Walkthrough and flowchart
 
-![Registration workflow: invite, sign, pay, settle, register and deliver simulated notifications](docs/diagrams/registration.svg)
+![Athlete registration workflow: invite, sign, pay, settle and register](docs/diagrams/registration.svg)
 
 [Open the full-size chart](docs/diagrams/registration.svg). Payment confirmation alone does not register an athlete: both signing and settlement must be complete.
 

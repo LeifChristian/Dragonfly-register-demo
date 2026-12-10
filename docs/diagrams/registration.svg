@@ -1,17 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1340" viewBox="0 0 800 1340" role="img" aria-labelledby="title description">
-  <title id="title">Registration and notification workflow</title>
-  <desc id="description">Staff invites a family. The parent accepts, signs and confirms a simulated payment. Only signed and settled registrations complete. One database write registers the athlete and queues four notifications. Mock deliveries retry with the same identifier until their receipts are saved.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="950" viewBox="0 0 800 950" role="img" aria-labelledby="title description">
+  <title id="title">Athlete registration workflow</title>
+  <desc id="description">Staff invites a family. The parent accepts, submits the form, signs and pays. Registration completes only after signing and payment settlement.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#64748b"/></marker>
   </defs>
-  <rect width="800" height="1340" rx="16" fill="#0f172a"/>
+  <rect width="800" height="950" rx="16" fill="#0f172a"/>
   <g fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)">
     <path d="M400 130V162"/><path d="M400 230V262"/><path d="M400 330V362"/>
     <path d="M400 430V462"/><path d="M400 530V562"/><path d="M400 630V672"/>
     <path d="M550 196H650V262"/><path d="M530 734H650V802"/>
-    <path d="M400 796V842"/><path d="M400 910V952"/><path d="M400 1020V1062"/>
-    <path d="M400 1154V1192"/><path d="M520 1108H650V1172"/>
-    <path d="M650 1240V1280H770V986H550"/>
+    <path d="M400 796V842"/>
   </g>
   <g stroke-width="2">
     <g fill="#1e293b" stroke="#64748b">
@@ -23,43 +21,33 @@
       <rect x="250" y="562" width="300" height="68" rx="10"/>
       <rect x="570" y="262" width="160" height="68" rx="10"/>
       <path d="M400 672L530 734L400 796L270 734Z"/>
-      <path d="M400 1062L520 1108L400 1154L280 1108Z"/>
     </g>
     <g fill="#fef3c7" stroke="#d97706">
       <rect x="570" y="802" width="160" height="68" rx="10"/>
-      <rect x="570" y="1172" width="160" height="68" rx="10"/>
     </g>
     <g fill="#dcfce7" stroke="#16a34a">
       <rect x="250" y="842" width="300" height="68" rx="10"/>
-      <rect x="250" y="952" width="300" height="68" rx="10"/>
-      <rect x="250" y="1192" width="300" height="68" rx="10"/>
     </g>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" fill="#f8fafc">
-    <text x="400" y="36" font-size="22" font-weight="bold">Registration and delivery</text>
-    <text x="400" y="91">Staff creates</text><text x="400" y="115">sandbox workspace</text>
+    <text x="400" y="36" font-size="22" font-weight="bold">Athlete registration</text>
+    <text x="400" y="91">Staff opens</text><text x="400" y="115">school workspace</text>
     <text x="400" y="191">Invite athlete</text><text x="400" y="215">and parent</text>
     <text x="400" y="291">Parent accepts once</text><text x="400" y="315">and submits grade</text>
     <text x="400" y="391">Review form</text><text x="400" y="415">and finish signing</text>
-    <text x="400" y="491">Create or reuse</text><text x="400" y="515">$75 mock payment intent</text>
-    <text x="400" y="591">Confirm test payment</text><text x="400" y="615">Then settle mock funds</text>
+    <text x="400" y="491">Create or reuse</text><text x="400" y="515">payment intent</text>
+    <text x="400" y="591">Confirm payment</text><text x="400" y="615">Then settle funds</text>
     <text x="650" y="291">Invitation</text><text x="650" y="315">revoked</text>
     <text x="400" y="729">Signed and</text><text x="400" y="753">settled?</text>
-    <text x="400" y="1114">Receipt saved?</text>
     <g font-size="15" fill="#cbd5e1">
       <text x="650" y="182">Revoke before</text><text x="650" y="203">acceptance</text>
       <text x="594" y="723">No</text><text x="420" y="825">Yes</text>
-      <text x="585" y="1097">No</text><text x="420" y="1179">Yes</text>
-      <text x="400" y="1312">Simulation only — no money, legal signatures or messages sent</text>
     </g>
     <g fill="#78350f">
       <text x="650" y="831">Still in</text><text x="650" y="855">progress</text>
-      <text x="650" y="1201">Retry with</text><text x="650" y="1225">same ID</text>
     </g>
     <g fill="#14532d">
-      <text x="400" y="871">One atomic database write</text><text x="400" y="895">Register + four outbox jobs</text>
-      <text x="400" y="981">Mock SNS accepts</text><text x="400" y="1005">each unique delivery ID</text>
-      <text x="400" y="1221">Parent and staff receipts</text><text x="400" y="1245">Simulated email + text</text>
+      <text x="400" y="883">Athlete registered</text>
     </g>
   </g>
 </svg>
